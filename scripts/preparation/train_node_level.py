@@ -17,7 +17,7 @@ import pandas as pd
 from feature_builder_node import aggregate_category_features, save_category_features
 
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 INPUT_FILE = os.path.join(BASE_DIR, "trainingset.xlsx")
 LABEL_COLUMN = "DDC"
 TEXT_COLUMN = "description"

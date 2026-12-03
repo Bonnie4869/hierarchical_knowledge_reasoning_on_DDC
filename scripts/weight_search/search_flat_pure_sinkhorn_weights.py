@@ -12,8 +12,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     for key in ['store', 'queries', 'vectors', 'precomputed-ot', 'output']:
         ap.add_argument('--' + key, required=True)
-    ap.add_argument('--pipeline', default='./pipelines_gpu_precomputed.py')
-    ap.add_argument('--training', default='.')
+    ap.add_argument('--pipeline', default=str(Path(__file__).resolve().parents[1] / 'pipelines' / 'pipelines_gpu_precomputed.py'))
+    ap.add_argument('--training', default=str(Path(__file__).resolve().parents[1] / 'preparation'))
     ap.add_argument('--vector-format', default='fasttext_vec')
     ap.add_argument('--dl', type=int, choices=[1, 2, 3], required=True)
     # All nodes at the selected DDC level are evaluated.

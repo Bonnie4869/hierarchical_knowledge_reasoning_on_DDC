@@ -11,10 +11,10 @@ import numpy as np
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--pipeline', default='./pipelines.py')
+    ap.add_argument('--pipeline', default=str(Path(__file__).resolve().parents[1] / 'pipelines' / 'pipelines.py'))
     ap.add_argument('--store', required=True)
     ap.add_argument('--queries', required=True)
-    ap.add_argument('--training', default='.')
+    ap.add_argument('--training', default=str(Path(__file__).resolve().parents[1] / 'preparation'))
     ap.add_argument('--vectors', required=True)
     ap.add_argument('--vector-format', default='fasttext_vec')
     ap.add_argument('--dl', type=int, choices=[1, 2, 3], required=True)

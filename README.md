@@ -82,7 +82,7 @@ Training data, test data, pretrained word vectors, and generated reference artif
 
 ### Training workbook
 
-Place `trainingset.xlsx` beside the scripts. It must contain sheets named `DL1`, `DL2`, and `DL3`, each with:
+Place `trainingset.xlsx` in the repository root. It must contain sheets named `DL1`, `DL2`, and `DL3`, each with:
 
 | Column | Description |
 | --- | --- |
@@ -97,14 +97,14 @@ The conversion script accepts a workbook containing a `DL3` sheet with `DDC` and
 
 ## Example workflow
 
-Run the commands below from the directory containing these scripts. They use the default training and embedding paths. To change those paths for training/reference generation, edit the configuration constants near the top of `train_node_level.py` and `embed_reference_points_v2.py`; these two scripts do not expose CLI path arguments.
+Run the commands below from the repository root. They use the default training and embedding paths. To change those paths for training/reference generation, edit the configuration constants near the top of `train_node_level.py` and `embed_reference_points_v2.py`; these two scripts do not expose CLI path arguments.
 
 ### 1. Build reference artifacts
 
 ```bash
-python train_node_level.py
-python embed_reference_points_v2.py
-python build_pipeline_hierarchy.py \
+python scripts/preparation/train_node_level.py
+python scripts/preparation/embed_reference_points_v2.py
+python scripts/preparation/build_pipeline_hierarchy.py \
   --input trainingset.xlsx \
   --output pipeline_hierarchy.xlsx
 ```
@@ -122,32 +122,32 @@ reference_bows.pkl
 ### 2. Prepare the reference store and queries
 
 ```bash
-python convert_testset_for_pipelines.py \
+python scripts/preparation/convert_testset_for_pipelines.py \
   --input testset.xlsx \
   --output testset_for_pipelines.xlsx
 
-python pipelines.py prepare \
+python scripts/pipelines/pipelines.py prepare \
   --refs ZSL/Reference_embeddings_v2 \
   --hierarchy pipeline_hierarchy.xlsx \
   --categories ZSL/Category_features/DDC \
   --store artifacts/store
 
-python pipelines.py queries \
-  --training . \
+python scripts/pipelines/pipelines.py queries \
+  --training scripts/preparation \
   --input testset_for_pipelines.xlsx \
   --idf-categories ZSL/Category_features/DDC \
   --output artifacts/queries.jsonl
 ```
 
-Here, `--training .` points to the directory containing the feature-builder and embedding-loader modules. The `prepare` command also accepts `--bows` as an alternative to `--categories`. Keep reference matrices, category features, metadata, and hierarchy mappings from the same data version.
+Here, `--training scripts/preparation` points to the directory containing the feature-builder and embedding-loader modules. The `prepare` command also accepts `--bows` as an alternative to `--categories`. Keep reference matrices, category features, metadata, and hierarchy mappings from the same data version.
 
 ### 3. Compare the CPU methods
 
 ```bash
-python pipelines.py compare \
+python scripts/pipelines/pipelines.py compare \
   --store artifacts/store \
   --queries artifacts/queries.jsonl \
-  --training . \
+  --training scripts/preparation \
   --vectors wiki-news-300d-1M-subword.vec \
   --vector-format fasttext_vec \
   --topk1 4 \
@@ -162,10 +162,10 @@ python pipelines.py compare \
 ### 4. Optionally precompute OT distributions
 
 ```bash
-python prepare_ot_distributions.py \
-  --pipeline ./pipelines_gpu_precomputed.py \
+python scripts/preparation/prepare_ot_distributions.py \
+  --pipeline scripts/pipelines/pipelines_gpu_precomputed.py \
   --store artifacts/store \
-  --training . \
+  --training scripts/preparation \
   --vectors wiki-news-300d-1M-subword.vec \
   --vector-format fasttext_vec \
   --ot-max-terms 1000 \
@@ -186,9 +186,9 @@ For GPU inference, use `pipelines_gpu_precomputed.py` and supply `--device cuda:
 For the complete arguments of a specific entry point, use its help command, for example:
 
 ```bash
-python pipelines.py compare --help
-python pipelines_gpu_precomputed_six_weights.py compare --help
-python search_flat_centroid_weights.py --help
+python scripts/pipelines/pipelines.py compare --help
+python scripts/pipelines/pipelines_gpu_precomputed_six_weights.py compare --help
+python scripts/weight_search/search_flat_centroid_weights.py --help
 ```
 
 ## Reproducibility and GitHub uploads
@@ -206,3 +206,14 @@ The commands above were checked against script arguments and configuration defau
 - [Experiment reproduction](docs/experiments.md): environment setup, run records, and evaluation conventions.
 
 Install core dependencies with `python -m pip install -r requirements.txt`. A license has not yet been selected for this repository.
+
+## Source layout
+
+```text
+scripts/
+├── preparation/   # Data conversion, feature building, embeddings, OT preparation
+├── pipelines/     # Baselines and experimental classification variants
+└── weight_search/ # Flat semantic-weight searches
+```
+
+Run commands from the repository root. Training workbooks, pretrained vectors, and the generated `ZSL/` directory retain their root-level locations. `--training` identifies the preparation-module directory, not the training workbook.

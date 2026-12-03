@@ -21,7 +21,7 @@ import time
 from typing import Dict, Union, Tuple, List, Optional
 
 # ===== Configuration =====
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 ZSL_DIR = os.path.join(BASE_DIR, "ZSL")
 
 # ===== Embedding model configuration =====

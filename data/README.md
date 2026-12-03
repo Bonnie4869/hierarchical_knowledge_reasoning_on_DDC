@@ -4,7 +4,7 @@ Datasets and pretrained embeddings are not included. Obtain data you are authori
 
 ## Training workbook
 
-Place `trainingset.xlsx` in the script directory, or edit `INPUT_FILE` in `train_node_level.py`. Provide three sheets named `DL1`, `DL2`, and `DL3`. Each sheet must contain `DDC` and `description` columns.
+Place `trainingset.xlsx` in the repository root, or edit `INPUT_FILE` in `train_node_level.py`. Provide three sheets named `DL1`, `DL2`, and `DL3`. Each sheet must contain `DDC` and `description` columns.
 
 Store every DDC code as a three-character text value, including leading zeros. The sheet identifies the classification level. For example:
 
@@ -28,7 +28,7 @@ Run `convert_testset_for_pipelines.py` to produce the pipeline input workbook. I
 
 ## Embeddings
 
-The default configuration expects `wiki-news-300d-1M-subword.vec` beside the scripts. Supply this file separately or configure another supported embedding format in `embed_reference_points_v2.py`. Use matching embeddings when generating references, preparing OT distributions, and running inference. Check the model provider's license before redistributing embeddings.
+The default configuration expects `wiki-news-300d-1M-subword.vec` in the repository root. Supply this file separately or configure another supported embedding format in `embed_reference_points_v2.py`. Use matching embeddings when generating references, preparing OT distributions, and running inference. Check the model provider's license before redistributing embeddings.
 
 ## Generated files
 

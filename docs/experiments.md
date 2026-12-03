@@ -1,6 +1,6 @@
 # Experiment reproduction
 
-See the main [README](../README.md#example-workflow) for preparation and inference commands. Run those commands from the repository's script directory. The scripts currently remain together because they use local imports, dynamic module loading, and configured paths.
+See the main [README](../README.md#example-workflow) for preparation and inference commands. Run those commands from the repository root. Scripts are grouped by role under `scripts/`. The preparation modules remain together for local imports and dynamic loading; pass `--training scripts/preparation` to inference commands.
 
 ## Environment
 
