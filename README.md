@@ -198,3 +198,11 @@ Record the dataset split, reference-artifact version, embedding model, pipeline 
 Keep large datasets, pretrained embeddings, generated stores/caches, and experiment outputs outside the source upload unless you deliberately manage them through an appropriate artifact-storage workflow. Only load trusted pickle files, since pickle deserialization can execute code.
 
 The commands above were checked against script arguments and configuration defaults. End-to-end experiments require external data and model files; no accuracy or runtime results are claimed here.
+
+## Repository resources
+
+- [Dependency list](requirements.txt): core packages; optional GPU and embedding-loader dependencies are documented separately.
+- [Data preparation](data/README.md): workbook schemas, synthetic examples, embedding requirements, and generated artifacts.
+- [Experiment reproduction](docs/experiments.md): environment setup, run records, and evaluation conventions.
+
+Install core dependencies with `python -m pip install -r requirements.txt`. A license has not yet been selected for this repository.

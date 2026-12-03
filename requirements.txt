@@ -1,0 +1,13 @@
+# Core dependencies; versions are not pinned because no validated environment is recorded.
+# Recommended starting point: Python 3.10 or 3.11.
+numpy
+pandas
+openpyxl
+spacy
+POT
+psutil
+
+# Install the language model separately:
+# python -m spacy download en_core_web_sm
+# GPU pipelines additionally require a device-compatible PyTorch installation.
+# Optional embedding loaders: fasttext and/or gensim.

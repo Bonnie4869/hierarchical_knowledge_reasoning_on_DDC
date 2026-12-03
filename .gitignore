@@ -1,0 +1,33 @@
+# Python and environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+
+# Editor / operating system
+.DS_Store
+.idea/
+.vscode/
+
+# Local datasets, pretrained embeddings, and generated artifacts
+*.xlsx
+*.xls
+*.vec
+*.bin
+*.npy
+*.npz
+*.pkl
+*.sqlite
+*.sqlite3
+*.db
+ZSL/
+artifacts/
+results/
+
+# Local secrets
+.env
+.env.*
+!.env.example
